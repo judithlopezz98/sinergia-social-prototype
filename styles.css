@@ -158,6 +158,11 @@ button.card:hover,.card.hoverable:hover{box-shadow:0 16px 36px rgba(185,30,12,.1
 .article-body{max-width:780px}
 .article-body p{font-size:17.5px;color:#38332f;margin:0 0 22px}
 .article-body h2{font-size:28px;margin:38px 0 18px}
+.article-body ul{margin:0 0 22px;padding-left:22px;font-size:17.5px;color:#38332f}
+.article-body li{margin:0 0 10px}
+.article-close{margin-top:36px;padding:24px 26px;background:#ffedea;border-radius:16px}
+.article-close p{margin:0}
+.article-close p+p{margin-top:14px}
 .article .back-link{margin-top:14px;min-height:44px}
 .related-sec{padding:56px 0 64px}
 .related-sec h2{font-size:30px;margin-bottom:34px}
@@ -245,7 +250,7 @@ button.card:hover,.card.hoverable:hover{box-shadow:0 16px 36px rgba(185,30,12,.1
   .article-sec{padding-top:28px;padding-bottom:52px}
   .article .photo{margin:28px 0 30px}
   .article .photo img{aspect-ratio:1.45}
-  .article-body p{font-size:16.5px}
+  .article-body p,.article-body ul{font-size:16.5px}
   .related-sec{padding:48px 0 56px}
   .rel-card{grid-template-columns:1fr}
   .rel-card img{aspect-ratio:1.9;min-height:0}
@@ -264,6 +269,6 @@ button.card:hover,.card.hoverable:hover{box-shadow:0 16px 36px rgba(185,30,12,.1
 }
 
 /* entity logos: clean white box, consistent size like the design */
-.ent-logo{display:flex;align-items:center;height:56px;background:#fff;border-radius:6px;padding:8px 12px;box-sizing:border-box}
-.ent-logo img{max-height:40px;max-width:190px;width:auto;height:auto;object-fit:contain;display:block}
+.ent-logo{display:flex;align-items:center;justify-content:center;height:56px;background:#fff;border-radius:6px;padding:6px 12px;box-sizing:border-box}
+.ent-logo img{max-height:44px;max-width:190px;width:auto;height:auto;object-fit:contain;display:block}
 .ent-home .ent-logo{margin-bottom:14px}
