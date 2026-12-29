@@ -25,3 +25,5 @@ python3 -m http.server 8000
 
 Fully responsive, keyboard accessible, SVG icons, no emojis. Content in Catalan,
 following the original design.
+
+Photography: free stock photos from Unsplash, chosen to match the social and community theme of the original design.
