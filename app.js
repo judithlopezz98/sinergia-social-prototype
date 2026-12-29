@@ -16,27 +16,27 @@ const SERVICES=[
 const GROUPS=['Estratègia, territori i innovació','Persones, qualitat i comunicació','Gestió operativa, economia i tecnologia'];
 
 const ENTITATS=[
- {t:'Fundació Mercè Fontanilles',type:'Fundació',dom:'mercefontanilles.org',d:'Serveis socials, educatius i d\u2019inserció laboral per a joves, famílies i col·lectius en situació de vulnerabilitat.'},
- {t:'Fundació Ciutat i Valors',type:'Fundació',dom:'ciutativalors.org',d:'Projectes de cohesió ciutadana, acció comunitària i foment del civisme i els valors democràtics.'},
- {t:'Fundació Persona i Valors',type:'Fundació',dom:'personaivalors.org',d:'Atenció centrada en la persona, suport a l\u2019autonomia personal i programes d\u2019acompanyament vital.'},
- {t:'Fundació Antonio Jiménez',type:'Fundació',dom:'antoniojimenez.cat',d:'Formació professional, orientació laboral i capacitació per millorar l\u2019ocupabilitat de les persones.'},
- {t:'Fundació Comunitat i Valors',type:'Fundació',dom:'comunitativalors.org',d:'Desenvolupament comunitari, mediació i dinamització d\u2019espais veïnals i participatius.'},
- {t:'Art Integrat',type:'Empresa d\u2019inserció',dom:'artintegrat.org',d:'Empresa d\u2019inserció dedicada a serveis professionals i a la creació de llocs de treball inclusius.'},
- {t:'Fundació Oscobe',type:'Fundació',dom:'oscobe.com',d:'Suport educatiu, atenció a la infància i adolescència i programes d\u2019acció social.'},
- {t:'Brot Serveis Integrals',type:'Empresa d\u2019inserció',dom:'brotserveisintegrals.org',d:'Serveis integrals de manteniment, neteja i jardineria amb itineraris d\u2019inserció sociolaboral.'},
- {t:'Fundació Casal Amic',type:'Fundació',dom:'casalamic.org',d:'Acompanyament a persones grans, atenció a la dependència i prevenció de la solitud no volguda.'},
- {t:'Fundació Cerca',type:'Fundació',dom:'fundaciocerca.org',d:'Programes d\u2019habitatge social, inclusió residencial i suport a persones en situació de sense llar.'},
- {t:'Observatori del Tercer Sector',type:'Fundació',dom:'observatoritercersector.org',d:'Centre de recerca i coneixement especialitzat en les organitzacions no lucratives i l\u2019impacte social.'},
- {t:'Obre\u2019t Ebre - Brot del Sud',type:'Associació',dom:'obretebre.org',d:'Projecte d\u2019agricultura ecològica, inserció laboral i desenvolupament rural sostenible a les Terres de l\u2019Ebre.'}
+ {logo:'assets/logos/merce-fontanilles.svg',t:'Fundació Mercè Fontanilles',type:'Fundació',dom:'mercefontanilles.org',d:'Serveis socials, educatius i d\u2019inserció laboral per a joves, famílies i col·lectius en situació de vulnerabilitat.'},
+ {logo:'assets/logos/ciutat-i-valors.svg',t:'Fundació Ciutat i Valors',type:'Fundació',dom:'ciutativalors.org',d:'Projectes de cohesió ciutadana, acció comunitària i foment del civisme i els valors democràtics.'},
+ {logo:'assets/logos/persona-i-valors.svg',t:'Fundació Persona i Valors',type:'Fundació',dom:'personaivalors.org',d:'Atenció centrada en la persona, suport a l\u2019autonomia personal i programes d\u2019acompanyament vital.'},
+ {logo:'assets/logos/antonio-jimenez.svg',t:'Fundació Antonio Jiménez',type:'Fundació',dom:'antoniojimenez.cat',d:'Formació professional, orientació laboral i capacitació per millorar l\u2019ocupabilitat de les persones.'},
+ {logo:'assets/logos/comunitat-i-valors.svg',t:'Fundació Comunitat i Valors',type:'Fundació',dom:'comunitativalors.org',d:'Desenvolupament comunitari, mediació i dinamització d\u2019espais veïnals i participatius.'},
+ {logo:'assets/logos/art-integrat.svg',t:'Art Integrat',type:'Empresa d\u2019inserció',dom:'artintegrat.org',d:'Empresa d\u2019inserció dedicada a serveis professionals i a la creació de llocs de treball inclusius.'},
+ {logo:'assets/logos/oscobe.svg',t:'Fundació Oscobe',type:'Fundació',dom:'oscobe.com',d:'Suport educatiu, atenció a la infància i adolescència i programes d\u2019acció social.'},
+ {logo:'assets/logos/brot-serveis.png',t:'Brot Serveis Integrals',type:'Empresa d\u2019inserció',dom:'brotserveisintegrals.org',d:'Serveis integrals de manteniment, neteja i jardineria amb itineraris d\u2019inserció sociolaboral.'},
+ {logo:'assets/logos/casal-amic.svg',t:'Fundació Casal Amic',type:'Fundació',dom:'casalamic.org',d:'Acompanyament a persones grans, atenció a la dependència i prevenció de la solitud no volguda.'},
+ {logo:'assets/logos/cerca.svg',t:'Fundació Cerca',type:'Fundació',dom:'fundaciocerca.org',d:'Programes d\u2019habitatge social, inclusió residencial i suport a persones en situació de sense llar.'},
+ {logo:'assets/logos/observatori.svg',t:'Observatori del Tercer Sector',type:'Fundació',dom:'observatoritercersector.org',d:'Centre de recerca i coneixement especialitzat en les organitzacions no lucratives i l\u2019impacte social.'},
+ {logo:'assets/logos/brot-del-sud.svg',t:'Obre\u2019t Ebre - Brot del Sud',type:'Associació',dom:'obretebre.org',d:'Projecte d\u2019agricultura ecològica, inserció laboral i desenvolupament rural sostenible a les Terres de l\u2019Ebre.'}
 ];
 
 const NEWS=[
- {id:'diversitat',cat:'Equip i cultura',date:'22 maig 2026',img:'assets/news-diversitat-v2.jpg',t:'Celebrem el Dia de la Diversitat Cultural amb una dinàmica gastronòmica d\u2019equip',d:'Una jornada per posar en valor la diversitat cultural com a element essencial per al diàleg, la convivència, la inclusió i el desenvolupament sostenible en el nostre dia a dia.',body:['L\u2019equip de Sinergia Social ha celebrat el Dia de la Diversitat Cultural amb una dinàmica gastronòmica compartida, en què cada persona ha aportat un plat representatiu de la seva cultura d\u2019origen.','La jornada ha servit per reforçar els vincles entre professionals de les entitats membre i per posar en valor la riquesa que aporta la diversitat als nostres equips i a les persones que atenem.']},
- {id:'igualtat',cat:'Igualtat',date:'12 maig 2026',img:'assets/news-igualtat-v2.jpg',t:'Sinergia Social impulsa la renovació dels Plans d\u2019Igualtat de les entitats membre',d:'Coordinem i gestionem polítiques transversals per promoure entorns laborals més equitatius i compromesos amb la igualtat d\u2019oportunitats.',lead:'La coordinadora reforça el compromís amb l\u2019equitat i la igualtat d\u2019oportunitats als entorns laborals de les organitzacions adherides.',body:['Des de l\u2019Associació Coordinadora Sinergia Social s\u2019està impulsant l\u2019actualització dels Plans d\u2019Igualtat de les diferents entitats membre, en el marc del desenvolupament de les polítiques transversals de l\u2019organització.','L\u2019Associació Coordinadora Sinergia Social té l\u2019encàrrec de coordinar i gestionar aquestes polítiques transversals, amb l\u2019objectiu de promoure entorns laborals més equitatius, inclusius i compromesos amb la igualtat d\u2019oportunitats entre dones i homes.'],h:'Renovació recent a les entitats membre',body2:['En matèria d\u2019igualtat, recentment s\u2019han renovat els Plans d\u2019Igualtat de les entitats Fundació Mercè Fontanilles, Fundació Ciutat i Valors i altres organitzacions de la xarxa, incorporant mesures concretes en selecció, conciliació, formació i prevenció de l\u2019assetjament.','Aquesta tasca reflecteix la voluntat compartida d\u2019avançar cap a una gestió de persones basada en la transparència, la responsabilitat social i la millora contínua.']},
- {id:'mwc',cat:'Innovació',date:'10 març 2026',img:'assets/news-mwc-v2.jpg',t:'Mobile World Congress 2026: la tecnologia com a oportunitat',d:'Compartir dades per multiplicar l\u2019impacte social a la jornada organitzada per m4Social i la Taula del Tercer Sector.',body:['Sinergia Social ha participat en la jornada del Mobile World Congress 2026 dedicada a la tecnologia social, organitzada per m4Social i la Taula del Tercer Sector.','Compartir dades entre entitats permet multiplicar l\u2019impacte social i dissenyar respostes més precises per a les necessitats de les persones.']},
- {id:'infancia',cat:'Infància',date:'11 febrer 2026',img:'assets/news-infancia-v2.jpg',t:'Compromesos amb la protecció i el bon tracte de la infància i l\u2019adolescència de la FEDAIA',d:'Ens sumem al manifest impulsat per FEDAIA per una societat que cuida, escolta i garanteix el bon tracte.',body:['Sinergia Social s\u2019ha sumat al manifest impulsat per la FEDAIA per la protecció i el bon tracte de la infància i l\u2019adolescència.','Una societat que cuida, escolta i garanteix el bon tracte és responsabilitat de totes les organitzacions del tercer sector.']},
- {id:'ocupacio',cat:'Ocupació',date:'27 gener 2026',img:'assets/news-ocupacio-v2.jpg',t:'Sinergia Social impulsa la inserció laboral de joves a través del programa Garantia Juvenil del SOC',d:'Contractes formatius de dotze mesos per afavorir l\u2019ocupabilitat juvenil en un entorn laboral real.',body:['A través del programa Garantia Juvenil del SOC, les entitats de la xarxa ofereixen contractes formatius de dotze mesos a persones joves.','L\u2019objectiu és afavorir l\u2019ocupabilitat juvenil en un entorn laboral real, amb acompanyament i formació contínua.']},
- {id:'ia',cat:'Innovació',date:'14 octubre 2025',img:'assets/news-ia-v2.jpg',t:'6 TIPS d\u2019or per integrar la IA en el dia a dia, a la feina',d:'Recomanacions pràctiques per definir el context, l\u2019objectiu i els criteris d\u2019èxit en l\u2019ús quotidià d\u2019eines d\u2019intel·ligència artificial.',body:['Integrar la intel·ligència artificial a la feina quotidiana requereix definir bé el context, l\u2019objectiu i els criteris d\u2019èxit de cada tasca.','Aquests sis consells pràctics ajuden els equips de les entitats a fer servir les eines d\u2019IA amb criteri, seguretat i impacte real.']}
+ {id:'diversitat',short:'Dia de la Diversitat Cultural',cat:'Equip i cultura',date:'22 maig 2026',img:'assets/news-diversitat-v2.jpg',t:'Celebrem el Dia de la Diversitat Cultural amb una dinàmica gastronòmica d\u2019equip',d:'Una jornada per posar en valor la diversitat cultural com a element essencial per al diàleg, la convivència, la inclusió i el desenvolupament sostenible en el nostre dia a dia.',ds:'Una jornada per posar en valor la diversitat cultural com a element essencial per al diàleg, la convivència i la inclusió.',body:['L\u2019equip de Sinergia Social ha celebrat el Dia de la Diversitat Cultural amb una dinàmica gastronòmica compartida, en què cada persona ha aportat un plat representatiu de la seva cultura d\u2019origen.','La jornada ha servit per reforçar els vincles entre professionals de les entitats membre i per posar en valor la riquesa que aporta la diversitat als nostres equips i a les persones que atenem.']},
+ {id:'igualtat',short:'Plans d\u2019Igualtat',cat:'Igualtat',date:'12 maig 2026',img:'assets/news-igualtat-v2.jpg',t:'Sinergia Social impulsa la renovació dels Plans d\u2019Igualtat de les entitats membre',d:'Coordinem i gestionem polítiques transversals per promoure entorns laborals més equitatius i compromesos amb la igualtat d\u2019oportunitats.',lead:'La coordinadora reforça el compromís amb l\u2019equitat i la igualtat d\u2019oportunitats als entorns laborals de les organitzacions adherides.',body:['Des de l\u2019Associació Coordinadora Sinergia Social s\u2019està impulsant l\u2019actualització dels Plans d\u2019Igualtat de les diferents entitats membre, en el marc del desenvolupament de les polítiques transversals de l\u2019organització.','L\u2019Associació Coordinadora Sinergia Social té l\u2019encàrrec de coordinar i gestionar aquestes polítiques transversals, amb l\u2019objectiu de promoure entorns laborals més equitatius, inclusius i compromesos amb la igualtat d\u2019oportunitats entre dones i homes.'],h:'Renovació recent a les entitats membre',body2:['En matèria d\u2019igualtat, recentment s\u2019han renovat els Plans d\u2019Igualtat de les entitats Fundació Mercè Fontanilles, Fundació Ciutat i Valors i altres organitzacions de la xarxa, incorporant mesures concretes en selecció, conciliació, formació i prevenció de l\u2019assetjament.','Aquesta tasca reflecteix la voluntat compartida d\u2019avançar cap a una gestió de persones basada en la transparència, la responsabilitat social i la millora contínua.']},
+ {id:'mwc',short:'Mobile World Congress 2026',cat:'Innovació',date:'10 març 2026',img:'assets/news-mwc-v2.jpg',t:'Mobile World Congress 2026: la tecnologia com a oportunitat',d:'Compartir dades per multiplicar l\u2019impacte social a la jornada organitzada per m4Social i la Taula del Tercer Sector.',body:['Sinergia Social ha participat en la jornada del Mobile World Congress 2026 dedicada a la tecnologia social, organitzada per m4Social i la Taula del Tercer Sector.','Compartir dades entre entitats permet multiplicar l\u2019impacte social i dissenyar respostes més precises per a les necessitats de les persones.']},
+ {id:'infancia',short:'Protecció de la infància',cat:'Infància',date:'11 febrer 2026',img:'assets/news-infancia-v2.jpg',t:'Compromesos amb la protecció i el bon tracte de la infància i l\u2019adolescència de la FEDAIA',d:'Ens sumem al manifest impulsat per FEDAIA per una societat que cuida, escolta i garanteix el bon tracte.',body:['Sinergia Social s\u2019ha sumat al manifest impulsat per la FEDAIA per la protecció i el bon tracte de la infància i l\u2019adolescència.','Una societat que cuida, escolta i garanteix el bon tracte és responsabilitat de totes les organitzacions del tercer sector.']},
+ {id:'ocupacio',short:'Inserció laboral de joves',cat:'Ocupació',date:'27 gener 2026',img:'assets/news-ocupacio-v2.jpg',t:'Sinergia Social impulsa la inserció laboral de joves a través del programa Garantia Juvenil del SOC',d:'Contractes formatius de dotze mesos per afavorir l\u2019ocupabilitat juvenil en un entorn laboral real.',body:['A través del programa Garantia Juvenil del SOC, les entitats de la xarxa ofereixen contractes formatius de dotze mesos a persones joves.','L\u2019objectiu és afavorir l\u2019ocupabilitat juvenil en un entorn laboral real, amb acompanyament i formació contínua.']},
+ {id:'ia',short:'IA en el dia a dia',cat:'Innovació',date:'14 octubre 2025',img:'assets/news-ia-v2.jpg',t:'6 TIPS d\u2019or per integrar la IA en el dia a dia, a la feina',d:'Recomanacions pràctiques per definir el context, l\u2019objectiu i els criteris d\u2019èxit en l\u2019ús quotidià d\u2019eines d\u2019intel·ligència artificial.',body:['Integrar la intel·ligència artificial a la feina quotidiana requereix definir bé el context, l\u2019objectiu i els criteris d\u2019èxit de cada tasca.','Aquests sis consells pràctics ajuden els equips de les entitats a fer servir les eines d\u2019IA amb criteri, seguretat i impacte real.']}
 ];
 
 const VALORS=[
@@ -55,10 +55,10 @@ const serviceCard=(s,link)=>`<button class="card" data-service="${s.id}" aria-la
   <span class="card-top"><span class="icon-box">${icon(s.icon)}</span><span class="num">${s.n}</span></span>
   <h3>${s.t}</h3><p>${s.d}</p><span class="link-red">${link} ${icon('arrow')}</span></button>`;
 
-const newsCard=n=>`<button class="card news-card" data-news="${n.id}" aria-label="${n.t}">
-  <img src="${n.img}" alt=""><span class="news-body">
-  <span class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span>${n.date}</span>
-  <h3>${n.t}</h3><p>${n.d}</p><span class="link-red">Llegeix més ${icon('arrow')}</span></span></button>`;
+const newsCard=(n,variant='grid')=>`<button class="card news-card news-${variant}" data-news="${n.id}" aria-label="${n.t}">
+  <img src="${n.img}" alt="" loading="lazy" decoding="async"><span class="news-body">
+  <span class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span><span>${n.date}</span></span>
+  <h3>${n.t}</h3>${variant==='side'?'':`<p>${variant==='grid'?(n.ds||n.d):n.d}</p>`}<span class="link-red">Llegeix més ${icon('arrow')}</span></span></button>`;
 
 const crumbs=(...items)=>`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><button data-go="inici">Inici</button>${items.map(i=>`<span aria-hidden="true">›</span>${i.go?`<button data-go="${i.go}">${i.t}</button>`:`<b aria-current="page">${i.t}</b>`}`).join('')}</nav></div>`;
 
@@ -106,7 +106,7 @@ inici:()=>`
     <h2>Una xarxa sòlida de fundacions, associacions i empreses d\u2019inserció.</h2></div>
     <p>Cada entitat membre manté la seva autonomia i arrelament territorial mentre comparteix recursos i coneixement a través de la coordinadora.</p></div>
   <div class="grid-4">${ENTITATS.map(e=>`<button class="card ent-home" data-go="entitats" aria-label="${e.t}">
-    <span class="ent-mark"><i>${e.t.replace('Fundació ','').charAt(0)}</i></span>
+    <span class="ent-logo"><img src="${e.logo}" alt="Logo ${e.t}" loading="lazy"></span>
     <p class="type">${e.type}</p><h3>${e.t.replace(/^Fundació /,'')}</h3><p class="dom">${e.dom}</p></button>`).join('')}</div>
 </div></section>
 
@@ -119,8 +119,8 @@ inici:()=>`
 
 <section class="grey"><div class="wrap">
   <div class="head-row" style="align-items:end"><div><p class="eyebrow">Actualitat</p><h2>Últimes notícies i iniciatives.</h2></div>
-    <p style="text-align:right"><button class="link-red" data-go="actualitat">Tota l\u2019actualitat ${icon('arrow')}</button></p></div>
-  <div class="news-feat">${newsCard(NEWS[0])}<div class="news-side">${newsCard(NEWS[1])}${newsCard(NEWS[2])}</div></div>
+    <p class="news-all"><button class="link-red" data-go="actualitat">Tota l\u2019actualitat ${icon('arrow')}</button></p></div>
+  <div class="news-feat">${newsCard(NEWS[0],'feat')}<div class="news-side">${newsCard(NEWS[1],'side')}${newsCard(NEWS[2],'side')}</div></div>
 </div></section>
 ${cta}`,
 
@@ -218,29 +218,28 @@ ${crumbs({t:'Actualitat'})}
   <h1>Actualitat i iniciatives.</h1>
   <p class="lead">Notícies, projectes compartits i activitats de Sinergia Social i les seves entitats membre.</p>
 </div></section>
-<section style="padding-top:56px"><div class="wrap">
-  <div class="filters" role="group" aria-label="Filtra per categoria" id="newsFilters">
-    ${['Totes',...new Set(NEWS.map(n=>n.cat))].map((c,i)=>`<button class="chip ${i===0?'on':''}" data-newscat="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}
-  </div>
-  <div class="grid-3" id="newsGrid">${NEWS.map(newsCard).join('')}</div>
+<section class="news-sec"><div class="wrap">
+  <div class="grid-3 news-grid">${NEWS.map(n=>newsCard(n,'grid')).join('')}</div>
 </div></section>`,
 
 noticia:(n)=>`
-${crumbs({t:'Actualitat',go:'actualitat'},{t:n.cat})}
-<section style="padding-top:36px"><div class="wrap article">
-  <div class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span>${n.date}</div>
+${crumbs({t:'Actualitat',go:'actualitat'},{t:n.short||n.cat})}
+<section class="article-sec"><div class="wrap"><div class="article">
+  <div class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span><span>${n.date}</span></div>
   <h1>${n.t}</h1>
-  <p class="lead" style="max-width:none">${n.lead||n.d}</p>
-  <div class="photo"><img src="${n.img}" alt=""></div>
+  <p class="lead">${n.lead||n.d}</p>
+  <div class="photo"><img src="${n.img}" alt="" decoding="async"></div>
+  <div class="article-body">
   ${n.body.map(p=>`<p>${p}</p>`).join('')}
   ${n.h?`<h2>${n.h}</h2>${n.body2.map(p=>`<p>${p}</p>`).join('')}`:''}
-  <button class="link-red" data-go="actualitat" style="margin-top:26px">← Torna a Actualitat</button>
-</div></section>
-<section class="grey"><div class="wrap">
+  <button class="link-red back-link" data-go="actualitat"><span aria-hidden="true">←</span> Torna a Actualitat</button>
+  </div>
+</div></div></section>
+<section class="grey related-sec"><div class="wrap">
   <h2>Notícies relacionades</h2>
-  <div class="related" style="margin-top:36px">${NEWS.filter(x=>x.id!==n.id).slice(0,2).map(x=>`
-    <button class="rel-card" data-news="${x.id}" aria-label="${x.t}"><img src="${x.img}" alt="">
-    <span class="news-body"><span class="meta">${x.date}</span><h3>${x.t}</h3>
+  <div class="related">${NEWS.filter(x=>x.id!==n.id).slice(0,2).map(x=>`
+    <button class="rel-card" data-news="${x.id}" aria-label="${x.t}"><img src="${x.img}" alt="" loading="lazy" decoding="async">
+    <span class="news-body"><span class="meta"><span>${x.date}</span></span><h3>${x.t}</h3>
     <span class="link-red">Llegeix més ${icon('arrow')}</span></span></button>`).join('')}</div>
 </div></section>`,
 
@@ -328,9 +327,11 @@ function render(view,arg){
   const navKey={inici:'',coordinadora:'coordinadora',serveis:'serveis',servei:'serveis',entitats:'entitats',actualitat:'actualitat',noticia:'actualitat',contacte:'',butlleti:'butlleti'}[view];
   document.querySelectorAll('[data-nav]').forEach(b=>{
     b.classList.toggle('active',b.dataset.nav===navKey);
+    const navItem=b.closest('.nav-item');if(navItem)navItem.classList.toggle('active',b.dataset.nav===navKey);
     if(b.dataset.nav===navKey)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
   $('#mobileNav').hidden=true;$('#burger').setAttribute('aria-expanded','false');
+  closeNavDropdowns();pinnedNavItem=null;
   if(view==='entitats')paintEntitats();
   bindForms();
   $('#live').textContent=document.title;
@@ -348,7 +349,7 @@ function paintEntitats(){
   const q=entQuery.trim().toLowerCase();
   const list=ENTITATS.filter(e=>(entFilter==='Totes'||e.type===entFilter)&&(!q||(e.t+' '+e.dom+' '+e.d).toLowerCase().includes(q)));
   $('#entGrid').innerHTML=list.length?list.map(e=>`<div class="card ent-card">
-    <span class="card-top"><span class="ent-mark"><i>${e.t.replace('Fundació ','').charAt(0)}</i></span>
+    <span class="card-top"><span class="ent-logo"><img src="${e.logo}" alt="Logo ${e.t}" loading="lazy"></span>
     <span class="tag ${e.type.includes('inserció')?'ins':''}">${e.type}</span></span>
     <h3 style="margin-top:16px">${e.t}</h3><p>${e.d}</p>
     <button class="link-red" data-toast="${e.dom}: prototip de demostració">${e.dom} ${icon('ext')}</button></div>`).join('')
@@ -389,10 +390,6 @@ document.addEventListener('click',e=>{
   if(ef){entFilter=ef.dataset.entfilter;
     document.querySelectorAll('[data-entfilter]').forEach(b=>{b.classList.toggle('on',b===ef);b.setAttribute('aria-pressed',b===ef);});
     paintEntitats();return;}
-  const nc=e.target.closest('[data-newscat]');
-  if(nc){document.querySelectorAll('[data-newscat]').forEach(b=>{b.classList.toggle('on',b===nc);b.setAttribute('aria-pressed',b===nc);});
-    const list=nc.dataset.newscat==='Totes'?NEWS:NEWS.filter(n=>n.cat===nc.dataset.newscat);
-    $('#newsGrid').innerHTML=list.map(newsCard).join('');return;}
   const ts=e.target.closest('[data-toast]');
   if(ts){toast(ts.dataset.toast);return;}
   const g=e.target.closest('[data-go]');
@@ -413,4 +410,77 @@ $('#burger').addEventListener('click',()=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('#mobileNav').hidden){$('#mobileNav').hidden=true;$('#burger').focus();}
 });
+
+/* Desktop dropdowns: hover intent with a no-gap bridge (CSS), a close
+   delay, click-to-pin on the chevron, and full keyboard support. */
+const navItems=[...document.querySelectorAll('.nav-item')];
+let pinnedNavItem=null,navCloseTimer=null,suppressNavFocusOpen=false;
+function setNavOpen(item,open){
+  item.classList.toggle('open',open);
+  const toggle=item.querySelector('.nav-toggle');
+  if(toggle)toggle.setAttribute('aria-expanded',String(open));
+}
+function closeNavDropdowns(except=null){
+  navItems.forEach(item=>{if(item!==except)setNavOpen(item,false);});
+  if(pinnedNavItem&&pinnedNavItem!==except)pinnedNavItem=null;
+}
+function openNavDropdown(item,pin=false){
+  clearTimeout(navCloseTimer);
+  closeNavDropdowns(item);
+  setNavOpen(item,true);
+  pinnedNavItem=pin?item:(pinnedNavItem===item?pinnedNavItem:null);
+}
+function scheduleNavClose(item){
+  clearTimeout(navCloseTimer);
+  if(pinnedNavItem===item)return;
+  navCloseTimer=setTimeout(()=>{
+    if(pinnedNavItem!==item&&!item.contains(document.activeElement))setNavOpen(item,false);
+  },420);
+}
+navItems.forEach(item=>{
+  const toggle=item.querySelector('.nav-toggle');
+  const dropButtons=[...item.querySelectorAll('.drop button')];
+  item.addEventListener('pointerenter',e=>{
+    if(e.pointerType!=='touch')openNavDropdown(item,pinnedNavItem===item);
+  });
+  item.addEventListener('pointerleave',e=>{
+    if(e.pointerType!=='touch')scheduleNavClose(item);
+  });
+  item.addEventListener('focusin',()=>{
+    if(suppressNavFocusOpen){suppressNavFocusOpen=false;return;}
+    openNavDropdown(item,pinnedNavItem===item);
+  });
+  item.addEventListener('focusout',e=>{
+    if(item.contains(e.relatedTarget))return;
+    if(pinnedNavItem===item)pinnedNavItem=null;
+    if(item.matches(':hover'))scheduleNavClose(item);else setNavOpen(item,false);
+  });
+  toggle.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(item.classList.contains('open')&&pinnedNavItem===item){
+      pinnedNavItem=null;setNavOpen(item,false);
+    }else openNavDropdown(item,true);
+  });
+  item.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&item.classList.contains('open')){
+      e.preventDefault();pinnedNavItem=null;setNavOpen(item,false);
+      suppressNavFocusOpen=document.activeElement!==toggle;toggle.focus();return;
+    }
+    if(e.key==='ArrowDown'&&(e.target===toggle||e.target.classList.contains('nav-main'))){
+      e.preventDefault();openNavDropdown(item,true);
+      if(dropButtons[0])dropButtons[0].focus();
+      return;
+    }
+    const idx=dropButtons.indexOf(e.target);
+    if(idx<0)return;
+    if(e.key==='ArrowDown'){e.preventDefault();dropButtons[(idx+1)%dropButtons.length].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();dropButtons[(idx-1+dropButtons.length)%dropButtons.length].focus();}
+    else if(e.key==='Home'){e.preventDefault();dropButtons[0].focus();}
+    else if(e.key==='End'){e.preventDefault();dropButtons[dropButtons.length-1].focus();}
+  });
+});
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.nav-item')){pinnedNavItem=null;closeNavDropdowns();}
+});
+
 render('inici');

@@ -14,12 +14,12 @@
   <div class="wrap header-in">
     <button class="logo" data-go="inici" aria-label="Sinergia Social, inici"><img src="assets/logo.jpg" alt="Associació Coordinadora Sinergia Social"></button>
     <nav class="nav" aria-label="Principal">
-      <div class="nav-item"><button data-go="coordinadora" data-nav="coordinadora">La Coordinadora <svg><use href="#i-chev"/></svg></button>
-        <div class="drop"><button data-go="coordinadora">Qui som?</button><button data-go="coordinadora" data-anchor="missio">Missió, visió i valors</button><button data-go="coordinadora" data-anchor="historia">Història i trajectòria</button><button data-go="coordinadora" data-anchor="equip">Equip i bon govern</button></div></div>
-      <div class="nav-item"><button data-go="serveis" data-nav="serveis">Serveis <svg><use href="#i-chev"/></svg></button>
-        <div class="drop"><button data-go="serveis">Tots els serveis</button><button data-service="assessorament">Assessorament tècnic</button><button data-go="contacte">Sol·licita informació</button></div></div>
-      <div class="nav-item"><button data-go="entitats" data-nav="entitats">Entitats <svg><use href="#i-chev"/></svg></button>
-        <div class="drop"><button data-go="entitats">Entitats membres</button><button data-go="entitats" data-filter="Fundació">Fundacions</button><button data-go="entitats" data-filter="Empresa d'inserció">Empreses d'inserció</button></div></div>
+      <div class="nav-item"><button class="nav-main" data-go="coordinadora" data-nav="coordinadora">La Coordinadora</button><button class="nav-toggle" type="button" aria-label="Mostra el submenú de La Coordinadora" aria-haspopup="true" aria-expanded="false" aria-controls="drop-coordinadora"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="drop" id="drop-coordinadora"><button data-go="coordinadora">Qui som?</button><button data-go="coordinadora" data-anchor="missio">Missió, visió i valors</button><button data-go="coordinadora" data-anchor="historia">Història i trajectòria</button><button data-go="coordinadora" data-anchor="equip">Equip i bon govern</button></div></div>
+      <div class="nav-item"><button class="nav-main" data-go="serveis" data-nav="serveis">Serveis</button><button class="nav-toggle" type="button" aria-label="Mostra el submenú de Serveis" aria-haspopup="true" aria-expanded="false" aria-controls="drop-serveis"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="drop" id="drop-serveis"><button data-go="serveis">Tots els serveis</button><button data-service="assessorament">Assessorament tècnic</button><button data-go="contacte">Sol·licita informació</button></div></div>
+      <div class="nav-item"><button class="nav-main" data-go="entitats" data-nav="entitats">Entitats</button><button class="nav-toggle" type="button" aria-label="Mostra el submenú d'Entitats" aria-haspopup="true" aria-expanded="false" aria-controls="drop-entitats"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="drop" id="drop-entitats"><button data-go="entitats">Entitats membres</button><button data-go="entitats" data-filter="Fundació">Fundacions</button><button data-go="entitats" data-filter="Empresa d'inserció">Empreses d'inserció</button></div></div>
       <button data-go="actualitat" data-nav="actualitat">Actualitat</button>
       <button data-go="butlleti" data-nav="butlleti">Butlletí</button>
     </nav>
