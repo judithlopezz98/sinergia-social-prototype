@@ -153,13 +153,14 @@ button.card:hover,.card.hoverable:hover{box-shadow:0 16px 36px rgba(185,30,12,.1
 .news-grid{align-items:stretch}
 .news-grid .news-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .article-sec{padding-top:36px;padding-bottom:64px}
-.article{max-width:1010px}
+.article{max-width:1164px;margin:0 auto}
+.article .photo{margin:0 0 44px}
+.article .photo img{aspect-ratio:2.15;width:100%;object-fit:cover}
+.article-text{max-width:780px;margin:0 auto}
 .article .meta{margin-bottom:18px}
-.article h1{font-size:clamp(32px,4vw,46px);max-width:900px}
-.article .lead{max-width:860px;margin-bottom:0}
-.article .photo{margin:34px 0 38px}
-.article .photo img{aspect-ratio:1.92;width:100%;object-fit:cover}
-.article-body{max-width:780px}
+.article h1{font-size:clamp(32px,4vw,46px)}
+.article .lead{max-width:none;margin-bottom:34px}
+.article-body{max-width:none}
 .article-body p{font-size:17.5px;color:#38332f;margin:0 0 22px}
 .article-body h2{font-size:28px;margin:38px 0 18px}
 .article-body ul{margin:0 0 22px;padding-left:22px;font-size:17.5px;color:#38332f}
@@ -252,8 +253,10 @@ button.card:hover,.card.hoverable:hover{box-shadow:0 16px 36px rgba(185,30,12,.1
   .news-card.news-side img{aspect-ratio:1.9}
   .news-card.news-side .news-body{padding:20px 22px}
   .article-sec{padding-top:28px;padding-bottom:52px}
-  .article .photo{margin:28px 0 30px}
+  .article .photo{margin:0 0 32px}
   .article .photo img{aspect-ratio:1.45}
+  .article-text{max-width:none}
+  .article .lead{margin-bottom:28px}
   .article-body p,.article-body ul{font-size:16.5px}
   .related-sec{padding:48px 0 56px}
   .rel-card{grid-template-columns:1fr}

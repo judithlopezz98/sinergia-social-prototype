@@ -303,15 +303,17 @@ ${crumbs({t:'Actualitat'})}
 noticia:(n)=>`
 ${crumbs({t:'Actualitat',go:'actualitat'},{t:n.short||n.cat})}
 <section class="article-sec"><div class="wrap"><div class="article">
+  <div class="photo"><img src="${n.img}" alt="" decoding="async"></div>
+  <div class="article-text">
   <div class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span><span>${n.date}</span></div>
   <h1>${n.t}</h1>
   <p class="lead">${n.lead||n.d}</p>
-  <div class="photo"><img src="${n.img}" alt="" decoding="async"></div>
   <div class="article-body">
   ${n.body.map(p=>p.startsWith('<')?p:`<p>${p}</p>`).join('')}
   ${(n.sections||[]).map(s=>`<h2>${s.h}</h2>${s.ps.map(p=>p.startsWith('<')?p:`<p>${p}</p>`).join('')}`).join('')}
   ${n.close?`<div class="article-close">${n.close.map(p=>`<p>${p}</p>`).join('')}</div>`:''}
   <button class="link-red back-link" data-go="actualitat"><span aria-hidden="true">←</span> Torna a Actualitat</button>
+  </div>
   </div>
 </div></div></section>
 <section class="grey related-sec"><div class="wrap">
