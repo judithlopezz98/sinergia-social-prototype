@@ -1,0 +1,29 @@
+name: temp-centre-article
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-centre-article.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace site with zip contents
+        run: |
+          set -e
+          mkdir -p /tmp/new
+          unzip -o sinergia-social.zip -d /tmp/new
+          if [ "$(find /tmp/new -mindepth 1 -maxdepth 1 -type d | wc -l)" = "1" ] && [ "$(find /tmp/new -mindepth 1 -maxdepth 1 | wc -l)" = "1" ] && [ ! -f /tmp/new/index.html ]; then
+            inner=$(find /tmp/new -mindepth 1 -maxdepth 1 -type d)
+            mkdir -p /tmp/flat && cp -a "$inner"/. /tmp/flat/ && rm -rf /tmp/new && mv /tmp/flat /tmp/new
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a /tmp/new/. .
+          rm -rf .github sinergia-social.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Centre article text under the wide photo"
+          git push
