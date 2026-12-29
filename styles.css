@@ -182,7 +182,7 @@ button.card:hover,.card.hoverable:hover{box-shadow:0 16px 36px rgba(185,30,12,.1
 .footer{background:#171514;color:#cfc9c4;padding:64px 0 0}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:44px;padding-bottom:48px}
 .footer-logo{background:#fff;border-radius:10px;display:inline-block;padding:9px 14px;margin-bottom:20px}
-.footer-logo img{height:34px}
+.footer-logo img{height:34px;width:auto}
 .footer p{font-size:14.5px;max-width:320px}
 .footer h3{color:#fff;font-size:16px;margin-bottom:16px}
 .footer-grid>div>button{display:block;color:#cfc9c4;font-size:14.5px;padding:6px 0;min-height:36px}
