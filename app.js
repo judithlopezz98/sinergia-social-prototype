@@ -1,0 +1,416 @@
+'use strict';
+const $=s=>document.querySelector(s);
+const icon=(n,cls='')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+const SERVICES=[
+ {id:'representacio',n:'01',icon:'doc',t:'Representació institucional',d:'Enfortim el teixit associatiu del territori i establim lligams de col·laboració amb administracions públiques i organitzacions privades.',group:'Estratègia, territori i innovació',points:['Representació del sector davant les administracions','Espais de diàleg i participació territorial','Aliances amb organitzacions privades i públiques']},
+ {id:'economics',n:'02',icon:'doc',t:'Serveis econòmics, financers i administratius',d:'Gestió comptable, pressupostària i administrativa rigorosa per garantir la sostenibilitat i transparència de cada projecte social.',group:'Gestió operativa, economia i tecnologia',points:['Comptabilitat i gestió pressupostària','Justificació de subvencions i transparència','Suport administratiu integral']},
+ {id:'assessorament',n:'03',icon:'net',t:'Assessorament tècnic',d:'Dissenyem solucions innovadores i pròximes al territori per assolir els objectius dels programes i millorar l\u2019atenció directa.',group:'Estratègia, territori i innovació',points:['Disseny i avaluació de programes socials','Plans d\u2019igualtat i polítiques transversals','Innovació i millora contínua dels serveis']},
+ {id:'rrhh',n:'04',icon:'net',t:'Recursos humans',d:'Cuidem els equips professionals com a actiu clau perquè els projectes funcionin amb el màxim nivell de qualitat per a les persones ateses.',group:'Persones, qualitat i comunicació',points:['Selecció i acollida de professionals','Formació i desenvolupament dels equips','Benestar i cura de les persones treballadores']},
+ {id:'qualitat',n:'05',icon:'check',t:'Qualitat, innovació i RSC',d:'Impulsem la millora contínua i aportem idees originals per donar resposta a les necessitats emergents de les persones i del sector.',group:'Persones, qualitat i comunicació',points:['Sistemes de qualitat i millora contínua','Responsabilitat social corporativa','Innovació social aplicada']},
+ {id:'economia',n:'06',icon:'net',t:'Economia social',d:'Assessorem i desenvolupem projectes d\u2019economia social arrelats al territori, sostenibles amb l\u2019entorn i generadors d\u2019ocupació de qualitat.',group:'Estratègia, territori i innovació',points:['Creació i consolidació d\u2019empreses d\u2019inserció','Projectes arrelats al territori','Ocupació de qualitat per a col·lectius vulnerables']},
+ {id:'generals',n:'07',icon:'doc',t:'Serveis generals',d:'Suport a la contractació i gestió de serveis generals, espais i subministraments necessaris per al funcionament diari de les entitats.',group:'Gestió operativa, economia i tecnologia',points:['Gestió d\u2019espais i instal·lacions compartides','Contractació de serveis i subministraments','Manteniment de la seu social']},
+ {id:'comunicacio',n:'08',icon:'send',t:'Comunicació',d:'Fomentem la comunicació interna i externa, el disseny i la creació de continguts digitals i impresos per visibilitzar la tasca social.',group:'Persones, qualitat i comunicació',points:['Comunicació interna i externa','Continguts digitals i impresos','Visibilització de la tasca social']},
+ {id:'tic',n:'09',icon:'search',t:'Informàtica i tecnologia',d:'Informatització, interconnexió i centralització segura de la informació per donar resposta eficaç a la gestió dels recursos.',group:'Gestió operativa, economia i tecnologia',points:['Sistemes d\u2019informació segurs i interconnectats','Suport tecnològic a les entitats','Transformació digital del sector']}
+];
+const GROUPS=['Estratègia, territori i innovació','Persones, qualitat i comunicació','Gestió operativa, economia i tecnologia'];
+
+const ENTITATS=[
+ {t:'Fundació Mercè Fontanilles',type:'Fundació',dom:'mercefontanilles.org',d:'Serveis socials, educatius i d\u2019inserció laboral per a joves, famílies i col·lectius en situació de vulnerabilitat.'},
+ {t:'Fundació Ciutat i Valors',type:'Fundació',dom:'ciutativalors.org',d:'Projectes de cohesió ciutadana, acció comunitària i foment del civisme i els valors democràtics.'},
+ {t:'Fundació Persona i Valors',type:'Fundació',dom:'personaivalors.org',d:'Atenció centrada en la persona, suport a l\u2019autonomia personal i programes d\u2019acompanyament vital.'},
+ {t:'Fundació Antonio Jiménez',type:'Fundació',dom:'antoniojimenez.cat',d:'Formació professional, orientació laboral i capacitació per millorar l\u2019ocupabilitat de les persones.'},
+ {t:'Fundació Comunitat i Valors',type:'Fundació',dom:'comunitativalors.org',d:'Desenvolupament comunitari, mediació i dinamització d\u2019espais veïnals i participatius.'},
+ {t:'Art Integrat',type:'Empresa d\u2019inserció',dom:'artintegrat.org',d:'Empresa d\u2019inserció dedicada a serveis professionals i a la creació de llocs de treball inclusius.'},
+ {t:'Fundació Oscobe',type:'Fundació',dom:'oscobe.com',d:'Suport educatiu, atenció a la infància i adolescència i programes d\u2019acció social.'},
+ {t:'Brot Serveis Integrals',type:'Empresa d\u2019inserció',dom:'brotserveisintegrals.org',d:'Serveis integrals de manteniment, neteja i jardineria amb itineraris d\u2019inserció sociolaboral.'},
+ {t:'Fundació Casal Amic',type:'Fundació',dom:'casalamic.org',d:'Acompanyament a persones grans, atenció a la dependència i prevenció de la solitud no volguda.'},
+ {t:'Fundació Cerca',type:'Fundació',dom:'fundaciocerca.org',d:'Programes d\u2019habitatge social, inclusió residencial i suport a persones en situació de sense llar.'},
+ {t:'Observatori del Tercer Sector',type:'Fundació',dom:'observatoritercersector.org',d:'Centre de recerca i coneixement especialitzat en les organitzacions no lucratives i l\u2019impacte social.'},
+ {t:'Obre\u2019t Ebre - Brot del Sud',type:'Associació',dom:'obretebre.org',d:'Projecte d\u2019agricultura ecològica, inserció laboral i desenvolupament rural sostenible a les Terres de l\u2019Ebre.'}
+];
+
+const NEWS=[
+ {id:'diversitat',cat:'Equip i cultura',date:'22 maig 2026',img:'assets/news-diversitat.jpg',t:'Celebrem el Dia de la Diversitat Cultural amb una dinàmica gastronòmica d\u2019equip',d:'Una jornada per posar en valor la diversitat cultural com a element essencial per al diàleg, la convivència, la inclusió i el desenvolupament sostenible en el nostre dia a dia.',body:['L\u2019equip de Sinergia Social ha celebrat el Dia de la Diversitat Cultural amb una dinàmica gastronòmica compartida, en què cada persona ha aportat un plat representatiu de la seva cultura d\u2019origen.','La jornada ha servit per reforçar els vincles entre professionals de les entitats membre i per posar en valor la riquesa que aporta la diversitat als nostres equips i a les persones que atenem.']},
+ {id:'igualtat',cat:'Igualtat',date:'12 maig 2026',img:'assets/news-igualtat.jpg',t:'Sinergia Social impulsa la renovació dels Plans d\u2019Igualtat de les entitats membre',d:'Coordinem i gestionem polítiques transversals per promoure entorns laborals més equitatius i compromesos amb la igualtat d\u2019oportunitats.',lead:'La coordinadora reforça el compromís amb l\u2019equitat i la igualtat d\u2019oportunitats als entorns laborals de les organitzacions adherides.',body:['Des de l\u2019Associació Coordinadora Sinergia Social s\u2019està impulsant l\u2019actualització dels Plans d\u2019Igualtat de les diferents entitats membre, en el marc del desenvolupament de les polítiques transversals de l\u2019organització.','L\u2019Associació Coordinadora Sinergia Social té l\u2019encàrrec de coordinar i gestionar aquestes polítiques transversals, amb l\u2019objectiu de promoure entorns laborals més equitatius, inclusius i compromesos amb la igualtat d\u2019oportunitats entre dones i homes.'],h:'Renovació recent a les entitats membre',body2:['En matèria d\u2019igualtat, recentment s\u2019han renovat els Plans d\u2019Igualtat de les entitats Fundació Mercè Fontanilles, Fundació Ciutat i Valors i altres organitzacions de la xarxa, incorporant mesures concretes en selecció, conciliació, formació i prevenció de l\u2019assetjament.','Aquesta tasca reflecteix la voluntat compartida d\u2019avançar cap a una gestió de persones basada en la transparència, la responsabilitat social i la millora contínua.']},
+ {id:'mwc',cat:'Innovació',date:'10 març 2026',img:'assets/news-mwc.jpg',t:'Mobile World Congress 2026: la tecnologia com a oportunitat',d:'Compartir dades per multiplicar l\u2019impacte social a la jornada organitzada per m4Social i la Taula del Tercer Sector.',body:['Sinergia Social ha participat en la jornada del Mobile World Congress 2026 dedicada a la tecnologia social, organitzada per m4Social i la Taula del Tercer Sector.','Compartir dades entre entitats permet multiplicar l\u2019impacte social i dissenyar respostes més precises per a les necessitats de les persones.']},
+ {id:'infancia',cat:'Infància',date:'11 febrer 2026',img:'assets/news-infancia.jpg',t:'Compromesos amb la protecció i el bon tracte de la infància i l\u2019adolescència de la FEDAIA',d:'Ens sumem al manifest impulsat per FEDAIA per una societat que cuida, escolta i garanteix el bon tracte.',body:['Sinergia Social s\u2019ha sumat al manifest impulsat per la FEDAIA per la protecció i el bon tracte de la infància i l\u2019adolescència.','Una societat que cuida, escolta i garanteix el bon tracte és responsabilitat de totes les organitzacions del tercer sector.']},
+ {id:'ocupacio',cat:'Ocupació',date:'27 gener 2026',img:'assets/news-ocupacio.jpg',t:'Sinergia Social impulsa la inserció laboral de joves a través del programa Garantia Juvenil del SOC',d:'Contractes formatius de dotze mesos per afavorir l\u2019ocupabilitat juvenil en un entorn laboral real.',body:['A través del programa Garantia Juvenil del SOC, les entitats de la xarxa ofereixen contractes formatius de dotze mesos a persones joves.','L\u2019objectiu és afavorir l\u2019ocupabilitat juvenil en un entorn laboral real, amb acompanyament i formació contínua.']},
+ {id:'ia',cat:'Innovació',date:'14 octubre 2025',img:'assets/news-ia.jpg',t:'6 TIPS d\u2019or per integrar la IA en el dia a dia, a la feina',d:'Recomanacions pràctiques per definir el context, l\u2019objectiu i els criteris d\u2019èxit en l\u2019ús quotidià d\u2019eines d\u2019intel·ligència artificial.',body:['Integrar la intel·ligència artificial a la feina quotidiana requereix definir bé el context, l\u2019objectiu i els criteris d\u2019èxit de cada tasca.','Aquests sis consells pràctics ajuden els equips de les entitats a fer servir les eines d\u2019IA amb criteri, seguretat i impacte real.']}
+];
+
+const VALORS=[
+ ['Compromís i responsabilitat social','Implicació activa amb les persones, les entitats i les comunitats amb qui treballem cada dia.'],
+ ['Innovació social','Aportem solucions i metodologies noves per respondre a les necessitats socials emergents.'],
+ ['Treball en xarxa i comunitari','Sumem esforços entre organitzacions per multiplicar la cohesió social al territori.'],
+ ['Diàleg i participació','Fomentem l\u2019escolta activa i la participació de tots els agents en la transformació social.'],
+ ['Inclusió','Impulsem la igualtat d\u2019oportunitats perquè totes les persones formin part activa de la societat.'],
+ ['Transparència','Comuniquem de manera clara, directa i accessible la nostra gestió, memòries i resultats.'],
+ ['Millora contínua','Avaluem i perfeccionem constantment els processos per assegurar la màxima qualitat dels serveis.']
+];
+
+let entFilter='Totes', entQuery='', contactTopic='';
+
+const serviceCard=(s,link)=>`<button class="card" data-service="${s.id}" aria-label="${s.t}">
+  <span class="card-top"><span class="icon-box">${icon(s.icon)}</span><span class="num">${s.n}</span></span>
+  <h3>${s.t}</h3><p>${s.d}</p><span class="link-red">${link} ${icon('arrow')}</span></button>`;
+
+const newsCard=n=>`<button class="card news-card" data-news="${n.id}" aria-label="${n.t}">
+  <img src="${n.img}" alt=""><span class="news-body">
+  <span class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span>${n.date}</span>
+  <h3>${n.t}</h3><p>${n.d}</p><span class="link-red">Llegeix més ${icon('arrow')}</span></span></button>`;
+
+const crumbs=(...items)=>`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><button data-go="inici">Inici</button>${items.map(i=>`<span aria-hidden="true">›</span>${i.go?`<button data-go="${i.go}">${i.t}</button>`:`<b aria-current="page">${i.t}</b>`}`).join('')}</nav></div>`;
+
+const cta=`<section class="cta"><div class="wrap cta-grid">
+  <div><h2>Construïm oportunitats plegats.</h2>
+  <p>Si representes una entitat social, una administració pública o vols col·laborar amb els nostres projectes, parlem-ne.</p>
+  <div class="hero-btns"><button class="btn btn-white" data-go="contacte">Contacta amb nosaltres ${icon('arrow')}</button>
+  <button class="btn btn-outline-w" data-go="contacte" data-topic="Borsa de treball">Borsa de treball</button></div></div>
+  <div class="cta-card"><h3>Centre de gestió - ACSS</h3>
+    <div class="line">${icon('pin')}<span>Carrer de Trajà, 14 (Interior)<br>Accés: Parc de la Font Florida · 08004 Barcelona</span></div>
+    <div class="line">${icon('phone')}<span>93 268 22 22</span></div>
+    <div class="line">${icon('mail')}<span>sinergia@sinergia.org</span></div></div>
+</div></section>`;
+
+const VIEWS={
+inici:()=>`
+<section class="hero"><div class="wrap hero-grid">
+  <div><span class="pill"><i></i>Associació Coordinadora del Tercer Sector</span>
+    <h1>Més de 30 anys connectant persones, entitats i oportunitats.</h1>
+    <p class="lead">Donem suport a les organitzacions del tercer sector per impulsar projectes que transformen la societat.</p>
+    <div class="hero-btns"><button class="btn btn-red" data-go="coordinadora">Descobreix què fem ${icon('arrow')}</button>
+    <button class="btn btn-ghost" data-go="serveis">Els nostres serveis</button></div></div>
+  <div class="hero-photo"><img src="assets/hero.jpg" alt="Equip de Sinergia Social treballant en xarxa">
+    <div class="hero-badge"><span class="icon-box">${icon('net')}</span><span><b>12 entitats en xarxa</b><span>Suport integral a Catalunya</span></span></div></div>
+</div></section>
+
+<section class="grey"><div class="wrap split">
+  <div class="photo"><img src="assets/quisom.jpg" alt="Professionals de Sinergia Social en una sessió de treball" style="aspect-ratio:1.65"></div>
+  <div><p class="eyebrow">Qui som?</p><h2>Sumem esforços per generar un impacte real.</h2>
+    <p class="quote">Sinergia Social és una associació coordinadora d\u2019entitats que neix amb la missió de donar suport estratègic, tècnic i organitzatiu a organitzacions dedicades als diferents àmbits del benestar i l\u2019interès general.</p>
+    <p class="muted">Acompanyem les entitats que treballen directament amb les persones en serveis socials, ocupació, atenció a la dependència, educació, salut, habitatge i medi ambient, cercant sempre la col·laboració amb les administracions públiques i la cooperació amb la iniciativa privada.</p>
+    <div class="hero-btns"><button class="link-red" data-go="coordinadora" data-anchor="missio">Coneix la nostra missió i valors ${icon('arrow')}</button>
+    <button class="link-red" style="color:var(--ink)" data-toast="Memòries anuals: prototip de demostració">${icon('doc')} Memòries anuals</button></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head-row"><div><p class="eyebrow">Acompanyament, gestió i suport</p>
+    <h2>Nou àrees de serveis per enfortir les entitats socials.</h2></div>
+    <p>Centralitzem recursos especialitzats perquè cada entitat membre pugui centrar la seva energia en l\u2019atenció directa a les persones.</p></div>
+  <div class="grid-3">${SERVICES.map(s=>serviceCard(s,'Descobreix més')).join('')}</div>
+</div></section>
+
+<section class="pink-sec"><div class="wrap">
+  <div class="head-row"><div><p class="eyebrow">Xarxa d\u2019entitats adherides</p>
+    <h2>Una xarxa sòlida de fundacions, associacions i empreses d\u2019inserció.</h2></div>
+    <p>Cada entitat membre manté la seva autonomia i arrelament territorial mentre comparteix recursos i coneixement a través de la coordinadora.</p></div>
+  <div class="grid-4">${ENTITATS.map(e=>`<button class="card ent-home" data-go="entitats" aria-label="${e.t}">
+    <span class="ent-mark"><i>${e.t.replace('Fundació ','').charAt(0)}</i></span>
+    <p class="type">${e.type}</p><h3>${e.t.replace(/^Fundació /,'')}</h3><p class="dom">${e.dom}</p></button>`).join('')}</div>
+</div></section>
+
+<section><div class="wrap split" style="align-items:start">
+  <div><p class="eyebrow">Valors i impacte social</p><h2>Compartim horitzons, compartim recursos.</h2>
+    <p class="muted">Els nostres valors guien cada decisió tècnica i organitzativa al costat de les entitats socials i les persones ateses.</p>
+    <div class="photo" style="margin-top:28px"><img src="assets/valors.jpg" alt="Treball comunitari en xarxa" style="aspect-ratio:1.71"></div></div>
+  <div class="rows">${VALORS.map((v,i)=>`<div class="row"><span class="n">0${i+1}</span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="grey"><div class="wrap">
+  <div class="head-row" style="align-items:end"><div><p class="eyebrow">Actualitat</p><h2>Últimes notícies i iniciatives.</h2></div>
+    <p style="text-align:right"><button class="link-red" data-go="actualitat">Tota l\u2019actualitat ${icon('arrow')}</button></p></div>
+  <div class="news-feat">${newsCard(NEWS[0])}<div class="news-side">${newsCard(NEWS[1])}${newsCard(NEWS[2])}</div></div>
+</div></section>
+${cta}`,
+
+coordinadora:()=>`
+${crumbs({t:'La Coordinadora'})}
+<section class="page-head" style="border:0;padding-top:36px"><div class="wrap split">
+  <div><span class="pill">Qui som · Missió, visió i valors</span>
+    <h1>Més de 30 anys enfortint el tercer sector social.</h1>
+    <p class="lead">Sinergia Social neix amb la missió de donar suport tècnic i organitzatiu a entitats dedicades als diferents àmbits del benestar i l\u2019interès general, sumant esforços entre la iniciativa pública i la privada.</p></div>
+  <div class="photo"><img src="assets/coordinadora.jpg" alt="Equip de la coordinadora treballant" style="aspect-ratio:1.55"></div>
+</div></section>
+<section id="missio" style="padding-top:20px"><div class="wrap grid-3">
+  <div class="card"><p class="eyebrow">01 · Propòsit</p><h3 style="font-size:22px">Missió</h3>
+    <p>Donar suport estratègic, tècnic i organitzatiu a les entitats membres perquè puguin oferir serveis d\u2019alta qualitat en àmbits socials, laborals, educatius, sanitaris i comunitaris.</p></div>
+  <div class="card"><p class="eyebrow">02 · Horitzó</p><h3 style="font-size:22px">Visió</h3>
+    <p>Ser una xarxa coordinadora de referència a Catalunya, reconeguda per la seva professionalitat, innovació social, transparència i capacitat de generar oportunitats reals.</p></div>
+  <div class="card"><p class="eyebrow">03 · Compromís</p><h3 style="font-size:22px">Agenda 2030 i Transparència</h3>
+    <p>Impulsem polítiques transversals d\u2019igualtat, sostenibilitat i bon govern, alineades amb els Objectius de Desenvolupament Sostenible i el Canal Ètic.</p></div>
+</div></section>
+<section class="pink-sec" id="historia"><div class="wrap split" style="align-items:start">
+  <div><p class="eyebrow">Història i trajectòria</p><h2>Tres dècades de treball en xarxa i compromís social.</h2>
+    <p class="muted">Al llarg de la nostra trajectòria hem consolidat un model de gestió compartida que permet a fundacions, associacions i empreses d\u2019inserció créixer amb estabilitat.</p></div>
+  <div class="rows">
+    <div class="row"><span class="n" style="grid-column:1/3">Orígens</span><div><h3>Naixement de la coordinadora</h3><p>Inici de la col·laboració entre entitats socials per compartir serveis tècnics, administratius i de gestió.</p></div></div>
+    <div class="row"><span class="n" style="grid-column:1/3">Consolidació</span><div><h3>Ampliació territorial i sectorial</h3><p>Incorporació de fundacions i empreses d\u2019inserció dedicades a l\u2019ocupació, la infància, la dependència i l\u2019economia social.</p></div></div>
+    <div class="row"><span class="n" style="grid-column:1/3">Actualitat</span><div><h3>Transformació digital i polítiques transversals</h3><p>Impuls dels Plans d\u2019Igualtat, l\u2019Agenda 2030 i la innovació tecnològica al servei de les entitats membre.</p></div></div>
+  </div>
+</div></section>
+<section id="equip"><div class="wrap">
+  <div class="head-row"><div><p class="eyebrow">Equip i bon govern</p><h2>Professionals al servei de les entitats.</h2></div>
+    <p style="text-align:right"><button class="link-red" data-go="entitats">Explora la xarxa d\u2019entitats membres ${icon('arrow')}</button></p></div>
+  <div class="grid-3">
+    <div class="card grey-panel" style="background:var(--grey)"><h3>Àrea de Direcció i Coordinació</h3><p>Representació institucional, estratègia compartida i desenvolupament de polítiques transversals.</p></div>
+    <div class="card" style="background:var(--grey)"><h3>Àrea Tècnica, Qualitat i Persones</h3><p>Assessorament tècnic, gestió de recursos humans, Plans d\u2019Igualtat, innovació i RSC.</p></div>
+    <div class="card" style="background:var(--grey)"><h3>Àrea Econòmica, TIC i Serveis</h3><p>Gestió financera, informàtica, comunicació i manteniment de les instal·lacions de la seu social.</p></div>
+  </div>
+</div></section>`,
+
+serveis:()=>`
+${crumbs({t:'Serveis'})}
+<section class="page-head" style="padding-top:36px"><div class="wrap">
+  <span class="pill">Acompanyament, gestió i suport</span>
+  <h1>Serveis a les entitats socials.</h1>
+  <p class="lead">Oferim nou àrees de suport estratègic, tècnic i organitzatiu perquè les organitzacions membres guanyin solidesa, eficiència i capacitat d\u2019impacte.</p>
+</div></section>
+<section id="serveis-grid" style="padding-top:56px"><div class="wrap">
+  ${GROUPS.map(g=>`<div class="head-row" style="margin:44px 0 26px;align-items:end"><h2 style="font-size:29px;margin:0">${g}</h2><p style="text-align:right">3 àrees de servei</p></div>
+  <div class="grid-3">${SERVICES.filter(s=>s.group===g).map(s=>serviceCard(s,'Veure el servei')).join('')}</div>`).join('')}
+</div></section>
+<section class="pink-sec"><div class="wrap split">
+  <div><p class="eyebrow">Instal·lacions de la seu social</p>
+    <h2>Un espai compartit per a les entitats del tercer sector.</h2>
+    <p class="muted">El Centre de gestió al Carrer de Trajà, 14 (Barcelona) disposa de despatxos, sales de reunions, aules de formació i espais de treball compartit dissenyats per afavorir la col·laboració entre entitats.</p>
+    <button class="btn btn-red" data-go="contacte" data-topic="Informació d'espais">Sol·licita informació d\u2019espais ${icon('arrow')}</button></div>
+  <div class="photo"><img src="assets/seu.jpg" alt="Seu social de Sinergia Social" style="aspect-ratio:1.67"></div>
+</div></section>`,
+
+servei:(s)=>`
+${crumbs({t:'Serveis',go:'serveis'},{t:s.t})}
+<section class="page-head" style="padding-top:36px"><div class="wrap service-hero">
+  <div><span class="pill">${s.group}</span><h1>${s.t}</h1><p class="lead">${s.d}</p>
+    <div class="hero-btns"><button class="btn btn-red" data-go="contacte" data-topic="${s.t}">Sol·licita aquest servei ${icon('arrow')}</button>
+    <button class="btn btn-ghost" data-go="serveis">Tots els serveis</button></div></div>
+  <div class="card" style="padding:36px"><span class="icon-box" style="width:56px;height:56px">${icon(s.icon)}</span>
+    <h3 style="font-size:22px">Què inclou</h3>
+    <ul class="checks">${s.points.map(p=>`<li>${icon('check')}<span>${p}</span></li>`).join('')}</ul>
+    <p class="muted" style="margin:0">Servei disponible per a les entitats membre de la xarxa Sinergia Social.</p></div>
+</div></section>
+<section><div class="wrap">
+  <p class="eyebrow">Altres serveis</p><h2>Continua explorant</h2>
+  <div class="grid-3" style="margin-top:36px">${SERVICES.filter(x=>x.id!==s.id).slice(0,3).map(x=>serviceCard(x,'Veure el servei')).join('')}</div>
+</div></section>
+${cta}`,
+
+entitats:()=>`
+${crumbs({t:'Entitats membres'})}
+<section class="page-head pink" style="padding-top:36px"><div class="wrap">
+  <h1>Entitats adherides<br>a Sinergia Social.</h1>
+  <p class="lead">Una xarxa de fundacions, associacions i empreses d\u2019inserció que treballen arreu del territori per a la inclusió, l\u2019ocupació i el benestar de les persones.</p>
+</div></section>
+<section style="padding-top:48px"><div class="wrap">
+  <div class="filters" role="group" aria-label="Filtra per tipus d'entitat">
+    ${['Totes','Fundació','Empresa d\u2019inserció','Associació'].map(f=>{
+      const count=f==='Totes'?ENTITATS.length:ENTITATS.filter(e=>e.type===f).length;
+      const label=f==='Totes'?'Totes':f==='Fundació'?'Fundacions':f==='Associació'?'Associacions':'Empreses d\u2019inserció';
+      return `<button class="chip ${entFilter===f?'on':''}" data-entfilter="${f}" aria-pressed="${entFilter===f}">${label} (${count})</button>`}).join('')}
+    <label class="search">${icon('search')}<input id="entSearch" type="search" placeholder="Cerca per nom..." value="${entQuery}" aria-label="Cerca entitats per nom"></label>
+  </div>
+  <div class="grid-3" id="entGrid"></div>
+</div></section>`,
+
+actualitat:()=>`
+${crumbs({t:'Actualitat'})}
+<section class="page-head" style="padding-top:36px"><div class="wrap">
+  <h1>Actualitat i iniciatives.</h1>
+  <p class="lead">Notícies, projectes compartits i activitats de Sinergia Social i les seves entitats membre.</p>
+</div></section>
+<section style="padding-top:56px"><div class="wrap">
+  <div class="filters" role="group" aria-label="Filtra per categoria" id="newsFilters">
+    ${['Totes',...new Set(NEWS.map(n=>n.cat))].map((c,i)=>`<button class="chip ${i===0?'on':''}" data-newscat="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}
+  </div>
+  <div class="grid-3" id="newsGrid">${NEWS.map(newsCard).join('')}</div>
+</div></section>`,
+
+noticia:(n)=>`
+${crumbs({t:'Actualitat',go:'actualitat'},{t:n.cat})}
+<section style="padding-top:36px"><div class="wrap article">
+  <div class="meta"><span class="cat ${n.cat==='Equip i cultura'?'':'grey-cat'}">${n.cat}</span>${n.date}</div>
+  <h1>${n.t}</h1>
+  <p class="lead" style="max-width:none">${n.lead||n.d}</p>
+  <div class="photo"><img src="${n.img}" alt=""></div>
+  ${n.body.map(p=>`<p>${p}</p>`).join('')}
+  ${n.h?`<h2>${n.h}</h2>${n.body2.map(p=>`<p>${p}</p>`).join('')}`:''}
+  <button class="link-red" data-go="actualitat" style="margin-top:26px">← Torna a Actualitat</button>
+</div></section>
+<section class="grey"><div class="wrap">
+  <h2>Notícies relacionades</h2>
+  <div class="related" style="margin-top:36px">${NEWS.filter(x=>x.id!==n.id).slice(0,2).map(x=>`
+    <button class="rel-card" data-news="${x.id}" aria-label="${x.t}"><img src="${x.img}" alt="">
+    <span class="news-body"><span class="meta">${x.date}</span><h3>${x.t}</h3>
+    <span class="link-red">Llegeix més ${icon('arrow')}</span></span></button>`).join('')}</div>
+</div></section>`,
+
+contacte:()=>`
+${crumbs({t:'Contacte'})}
+<section class="page-head" style="padding-top:36px"><div class="wrap">
+  <h1>Construïm oportunitats plegats.</h1>
+  <p class="lead">Posa\u2019t en contacte amb l\u2019equip de Sinergia Social per a consultes institucionals, suport a entitats o informació sobre la nostra borsa de treball.</p>
+</div></section>
+<section style="padding-top:56px"><div class="wrap form-grid">
+  <div class="panel" id="formPanel">
+    <h2 style="font-size:27px">Envia\u2019ns un missatge</h2>
+    <p class="muted">Els camps marcats amb * són obligatoris.</p>
+    <form id="contactForm" novalidate>
+      <div class="two">
+        <div class="field"><label for="f-name">Nom i cognoms *</label>
+          <input id="f-name" autocomplete="name" placeholder="Escriu el teu nom"><p class="err">Escriu el teu nom.</p></div>
+        <div class="field"><label for="f-mail">Correu electrònic *</label>
+          <input id="f-mail" type="email" autocomplete="email" placeholder="nom@entitat.org"><p class="err">Escriu un correu vàlid.</p></div>
+      </div>
+      <div class="field"><label for="f-org">Entitat o organització (opcional)</label>
+        <input id="f-org" placeholder="Nom de l'entitat o administració"></div>
+      <div class="field"><label for="f-topic">Motiu de la consulta</label>
+        <select id="f-topic">${['Consulta general','Assessorament tècnic','Borsa de treball','Informació d\u2019espais','Butlletí informatiu',...SERVICES.map(s=>s.t).filter(t=>t!=='Assessorament tècnic')].map(t=>`<option ${contactTopic===t?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><label for="f-msg">Missatge *</label>
+        <textarea id="f-msg" rows="5" placeholder="Explica'ns en què et podem ajudar..."></textarea><p class="err">Escriu el teu missatge.</p></div>
+      <label class="check"><input type="checkbox" id="f-priv"><span>He llegit i accepto la política de privacitat de l\u2019Associació Coordinadora Sinergia Social. *</span></label>
+      <p class="err" id="privErr">Cal acceptar la política de privacitat.</p>
+      <button class="btn btn-red" type="submit">Envia la consulta ${icon('send')}</button>
+      <p class="caption">Prototip de demostració: el formulari no envia ni recull cap dada.</p>
+    </form>
+  </div>
+  <div>
+    <div class="panel grey-panel">
+      <h2 style="font-size:24px">Ubicació de la seu social</h2>
+      <p class="eyebrow" style="margin:0">Centre de gestió - ACSS</p>
+      <div class="info-line">${icon('pin')}<span>Carrer de Trajà, 14 (Interior)<br>Accés: Parc de la Font Florida<br>08004 Barcelona</span></div>
+      <div class="info-line">${icon('phone')}<span>93 268 22 22</span></div>
+      <div class="info-line">${icon('mail')}<span>sinergia@sinergia.org</span></div>
+    </div>
+    <div class="photo" style="margin-top:22px"><img src="assets/seu.jpg" alt="Seu social de Sinergia Social" style="aspect-ratio:1.67"></div>
+    <p class="caption">Accés pel Parc de la Font Florida · Districte de Sants-Montjuïc, Barcelona.</p>
+  </div>
+</div></section>`,
+
+butlleti:()=>`
+${crumbs({t:'Butlletí'})}
+<section class="page-head pink" style="padding-top:36px"><div class="wrap">
+  <span class="pill">Butlletí informatiu</span>
+  <h1>Rep l\u2019actualitat del tercer sector.</h1>
+  <p class="lead">Notícies, iniciatives i recursos de Sinergia Social i les seves entitats membre, directament al teu correu.</p>
+</div></section>
+<section style="padding-top:56px"><div class="wrap form-grid">
+  <div class="panel" id="formPanel">
+    <h2 style="font-size:27px">Subscriu-t\u2019hi</h2>
+    <p class="muted">Els camps marcats amb * són obligatoris.</p>
+    <form id="newsForm" novalidate>
+      <div class="field"><label for="n-name">Nom i cognoms *</label>
+        <input id="n-name" autocomplete="name" placeholder="Escriu el teu nom"><p class="err">Escriu el teu nom.</p></div>
+      <div class="field"><label for="n-mail">Correu electrònic *</label>
+        <input id="n-mail" type="email" autocomplete="email" placeholder="nom@entitat.org"><p class="err">Escriu un correu vàlid.</p></div>
+      <label class="check"><input type="checkbox" id="n-priv"><span>He llegit i accepto la política de privacitat de l\u2019Associació Coordinadora Sinergia Social. *</span></label>
+      <p class="err" id="privErr">Cal acceptar la política de privacitat.</p>
+      <button class="btn btn-red" type="submit">Subscriu-me ${icon('send')}</button>
+      <p class="caption">Prototip de demostració: el formulari no envia ni recull cap dada.</p>
+    </form>
+  </div>
+  <div class="card" style="padding:34px"><span class="icon-box">${icon('mail')}</span>
+    <h3 style="font-size:22px">Què hi trobaràs</h3>
+    <ul class="checks">
+      <li>${icon('check')}<span>Notícies i iniciatives de les entitats membre</span></li>
+      <li>${icon('check')}<span>Recursos i serveis de la coordinadora</span></li>
+      <li>${icon('check')}<span>Jornades, formacions i oportunitats del sector</span></li>
+    </ul>
+    <button class="link-red" data-go="actualitat">Veure l\u2019actualitat ${icon('arrow')}</button></div>
+</div></section>`
+};
+
+const TITLES={inici:'Sinergia Social - Associació Coordinadora del Tercer Sector',coordinadora:'La Coordinadora - Sinergia Social',serveis:'Serveis - Sinergia Social',entitats:'Entitats membres - Sinergia Social',actualitat:'Actualitat - Sinergia Social',contacte:'Contacte - Sinergia Social',butlleti:'Butlletí - Sinergia Social'};
+
+function render(view,arg){
+  const main=$('#main');
+  main.innerHTML=VIEWS[view](arg);
+  document.title=(view==='servei'?arg.t+' - Serveis':view==='noticia'?arg.t:TITLES[view]||TITLES.inici)+(view==='servei'||view==='noticia'?' - Sinergia Social':'');
+  const navKey={inici:'',coordinadora:'coordinadora',serveis:'serveis',servei:'serveis',entitats:'entitats',actualitat:'actualitat',noticia:'actualitat',contacte:'',butlleti:'butlleti'}[view];
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.nav===navKey);
+    if(b.dataset.nav===navKey)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  $('#mobileNav').hidden=true;$('#burger').setAttribute('aria-expanded','false');
+  if(view==='entitats')paintEntitats();
+  bindForms();
+  $('#live').textContent=document.title;
+}
+function go(view,arg,anchor){
+  render(view,arg);
+  if(anchor){const el=document.getElementById(anchor);if(el){el.scrollIntoView();return;}}
+  window.scrollTo({top:0});
+}
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.hidden=false;
+  clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3400);
+}
+function paintEntitats(){
+  const q=entQuery.trim().toLowerCase();
+  const list=ENTITATS.filter(e=>(entFilter==='Totes'||e.type===entFilter)&&(!q||(e.t+' '+e.dom+' '+e.d).toLowerCase().includes(q)));
+  $('#entGrid').innerHTML=list.length?list.map(e=>`<div class="card ent-card">
+    <span class="card-top"><span class="ent-mark"><i>${e.t.replace('Fundació ','').charAt(0)}</i></span>
+    <span class="tag ${e.type.includes('inserció')?'ins':''}">${e.type}</span></span>
+    <h3 style="margin-top:16px">${e.t}</h3><p>${e.d}</p>
+    <button class="link-red" data-toast="${e.dom}: prototip de demostració">${e.dom} ${icon('ext')}</button></div>`).join('')
+    :`<div class="empty"><h3>Cap entitat amb aquest criteri</h3><p>Prova amb un altre nom o canvia el filtre.</p>
+      <button class="btn btn-ghost" id="entReset">Mostra totes les entitats</button></div>`;
+  const r=$('#entReset');if(r)r.onclick=()=>{entFilter='Totes';entQuery='';go('entitats');};
+}
+function bindForms(){
+  const form=document.querySelector('#contactForm,#newsForm');
+  if(!form)return;
+  form.addEventListener('submit',e=>{
+    e.preventDefault();let ok=true,first=null;
+    form.querySelectorAll('input:not([type=checkbox]),textarea').forEach(inp=>{
+      if(inp.id==='f-org')return;
+      const bad=!inp.value.trim()||(inp.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value));
+      inp.closest('.field').classList.toggle('invalid',bad);
+      if(bad){ok=false;first=first||inp;}
+    });
+    const priv=form.querySelector('input[type=checkbox]');
+    $('#privErr').style.display=priv.checked?'none':'block';
+    if(!priv.checked){ok=false;first=first||priv;}
+    if(!ok){first.focus();return;}
+    const isNews=form.id==='newsForm';
+    $('#formPanel').innerHTML=`<div class="success"><span class="icon-box">${icon('check')}</span>
+      <div><h2 style="font-size:25px">${isNews?'Subscripció registrada':'Missatge enviat'}</h2>
+      <p class="muted" style="margin:0">${isNews?'Gràcies per subscriure\u2019t al butlletí de Sinergia Social.':'Gràcies per escriure\u2019ns. L\u2019equip de Sinergia Social et respondrà tan aviat com sigui possible.'} Recorda que és un prototip: no s\u2019ha enviat ni recollit cap dada.</p>
+      <button class="link-red" data-go="inici" style="margin-top:14px">Torna a l\u2019inici ${icon('arrow')}</button></div></div>`;
+    $('#live').textContent=isNews?'Subscripció registrada':'Missatge enviat';
+  });
+}
+
+document.addEventListener('click',e=>{
+  const svc=e.target.closest('[data-service]');
+  if(svc){go('servei',SERVICES.find(s=>s.id===svc.dataset.service));return;}
+  const nw=e.target.closest('[data-news]');
+  if(nw){go('noticia',NEWS.find(n=>n.id===nw.dataset.news));return;}
+  const ef=e.target.closest('[data-entfilter]');
+  if(ef){entFilter=ef.dataset.entfilter;
+    document.querySelectorAll('[data-entfilter]').forEach(b=>{b.classList.toggle('on',b===ef);b.setAttribute('aria-pressed',b===ef);});
+    paintEntitats();return;}
+  const nc=e.target.closest('[data-newscat]');
+  if(nc){document.querySelectorAll('[data-newscat]').forEach(b=>{b.classList.toggle('on',b===nc);b.setAttribute('aria-pressed',b===nc);});
+    const list=nc.dataset.newscat==='Totes'?NEWS:NEWS.filter(n=>n.cat===nc.dataset.newscat);
+    $('#newsGrid').innerHTML=list.map(newsCard).join('');return;}
+  const ts=e.target.closest('[data-toast]');
+  if(ts){toast(ts.dataset.toast);return;}
+  const g=e.target.closest('[data-go]');
+  if(g){
+    if(g.dataset.filter)entFilter=g.dataset.filter;
+    if(g.dataset.topic)contactTopic=g.dataset.topic;
+    go(g.dataset.go,null,g.dataset.anchor);
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='entSearch'){entQuery=e.target.value;paintEntitats();}
+});
+$('#burger').addEventListener('click',()=>{
+  const nav=$('#mobileNav');nav.hidden=!nav.hidden;
+  $('#burger').setAttribute('aria-expanded',String(!nav.hidden));
+  $('#burger').setAttribute('aria-label',nav.hidden?'Obre el menú':'Tanca el menú');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('#mobileNav').hidden){$('#mobileNav').hidden=true;$('#burger').focus();}
+});
+render('inici');
